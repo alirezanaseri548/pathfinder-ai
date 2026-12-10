@@ -7,10 +7,10 @@ export async function GET(request) {
     return new Response(JSON.stringify({ error: "Inngest not configured" }), { status: 404 });
   }
   try {
-    const [{ getInngest }, { getGenerateIndustryInsights }, { cleanupRateLimits }, { serve }] = await Promise.all([
+    const [{ getInngest }, { getGenerateIndustryInsights }, { createCleanupRateLimits }, { serve }] = await Promise.all([
       import("@/lib/inngest/client"),
       import("@/lib/inngest/function"),
-      import("@/lib/inngest/function/cleanup-rate-limits"),
+      import("@/lib/inngest/cleanup-rate-limits"),
       import("inngest/next"),
     ]);
     const client = await getInngest();
@@ -18,7 +18,7 @@ export async function GET(request) {
     const handler = serve({
       client,
       signingKey: process.env.INNGEST_SIGNING_KEY,
-      functions: [fn, cleanupRateLimits],
+      functions: [fn, createCleanupRateLimits(client)],
     });
     return handler.GET(request);
   } catch (error) {
@@ -32,10 +32,10 @@ export async function POST(request) {
     return new Response(JSON.stringify({ error: "Inngest not configured" }), { status: 404 });
   }
   try {
-    const [{ getInngest }, { getGenerateIndustryInsights }, { cleanupRateLimits }, { serve }] = await Promise.all([
+    const [{ getInngest }, { getGenerateIndustryInsights }, { createCleanupRateLimits }, { serve }] = await Promise.all([
       import("@/lib/inngest/client"),
       import("@/lib/inngest/function"),
-      import("@/lib/inngest/function/cleanup-rate-limits"),
+      import("@/lib/inngest/cleanup-rate-limits"),
       import("inngest/next"),
     ]);
     const client = await getInngest();
@@ -43,7 +43,7 @@ export async function POST(request) {
     const handler = serve({
       client,
       signingKey: process.env.INNGEST_SIGNING_KEY,
-      functions: [fn, cleanupRateLimits],
+      functions: [fn, createCleanupRateLimits(client)],
     });
     return handler.POST(request);
   } catch (error) {
@@ -57,10 +57,10 @@ export async function PUT(request) {
     return new Response(JSON.stringify({ error: "Inngest not configured" }), { status: 404 });
   }
   try {
-    const [{ getInngest }, { getGenerateIndustryInsights }, { cleanupRateLimits }, { serve }] = await Promise.all([
+    const [{ getInngest }, { getGenerateIndustryInsights }, { createCleanupRateLimits }, { serve }] = await Promise.all([
       import("@/lib/inngest/client"),
       import("@/lib/inngest/function"),
-      import("@/lib/inngest/function/cleanup-rate-limits"),
+      import("@/lib/inngest/cleanup-rate-limits"),
       import("inngest/next"),
     ]);
     const client = await getInngest();
@@ -68,7 +68,7 @@ export async function PUT(request) {
     const handler = serve({
       client,
       signingKey: process.env.INNGEST_SIGNING_KEY,
-      functions: [fn, cleanupRateLimits],
+      functions: [fn, createCleanupRateLimits(client)],
     });
     return handler.PUT(request);
   } catch (error) {
