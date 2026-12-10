@@ -270,6 +270,10 @@ function ResumeStage() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "center center"] });
   const displayScore = useTransform(scrollYProgress, [0, 1], [0, 95]);
+  const keywordWidth = useTransform(scrollYProgress, [0, 1], ["0%", "85%"]);
+  const formatWidth = useTransform(scrollYProgress, [0, 1], ["0%", "90%"]);
+  const verbWidth = useTransform(scrollYProgress, [0, 1], ["0%", "95%"]);
+  const barWidths = [keywordWidth, formatWidth, verbWidth];
   const [currentScore, setCurrentScore] = useState(0);
 
   useMotionValueEvent(displayScore, "change", (latest) => {
@@ -339,7 +343,7 @@ function ResumeStage() {
                     <motion.div
                       className="h-full bg-primary"
                       initial={{ width: "0%" }}
-                      style={{ width: useTransform(scrollYProgress, [0, 1], ["0%", `${85 + Math.random() * 15}%`]) }}
+                      style={{ width: barWidths[i] }}
                     />
                   </motion.div>
                 </div>

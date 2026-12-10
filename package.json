@@ -71,6 +71,7 @@
     "sonner": "^2.0.5",
     "tailwind-merge": "^3.6.0",
     "tailwindcss-animate": "^1.0.7",
+    "tesseract.js": "7.0.0",
     "use-debounce": "^10.1.1",
     "zod": "^3.25.67"
   },

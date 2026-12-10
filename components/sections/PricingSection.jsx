@@ -61,7 +61,6 @@ return ( <section
  > <div className="container mx-auto px-4 md:px-6"> <FadeUp className="max-w-3xl mx-auto text-center mb-16 space-y-4"> <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-bold uppercase tracking-widest text-primary">
 Pricing </span>
 
-```
       <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground">
         Invest in your{" "}
         <span className="text-gradient-primary">career</span>
@@ -146,7 +145,6 @@ Pricing </span>
     </StaggerContainer>
   </div>
 </section>
-```
 
 );
 }

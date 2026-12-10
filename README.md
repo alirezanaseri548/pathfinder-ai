@@ -742,3 +742,11 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for full details
 <br/>
 
 </div>
+
+
+### Security update (2026-12-09): new issue comments
+
+The issue workflow now posts a short, quoted description preview instead of an AI-generated summary. Issue text is no longer sent to a model. The workflow no longer checks out the repository or requests model or repository-content access. Local tests checked comment generation; a live Actions run and scanner verification are separate checks.
+
+### 2026-12-09 - CI regression tests
+Updated chat and roadmap assertions for structured action results, matched the AI cache mock to the store getter, and isolated cached environment configuration between CORS tests. The untrusted-origin denial and rate-limit checks remain in place.

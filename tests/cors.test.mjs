@@ -1,13 +1,16 @@
-import { afterEach, expect, it } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
-import {
-  getCorsAllowedOrigins,
-  resolveCorsPolicy,
-} from "../lib/cors.js";
+let getCorsAllowedOrigins, resolveCorsPolicy;
+
+beforeEach(async () => {
+  vi.resetModules();
+  vi.stubEnv("ALLOWED_ORIGINS", "");
+  vi.stubEnv("CORS_ORIGIN", "");
+  ({ getCorsAllowedOrigins, resolveCorsPolicy } = await import("../lib/cors.js"));
+});
 
 afterEach(() => {
-  delete process.env.ALLOWED_ORIGINS;
-  delete process.env.CORS_ORIGIN;
+  vi.unstubAllEnvs();
 });
 
 it("allows same-origin requests without an explicit allowlist", () => {
